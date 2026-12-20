@@ -7,7 +7,7 @@ permissions:
   contents: write
 jobs:
   publish:
-    if: github.repository == 'leonidagron/from' && github.event.before == 'ba4152c2ac652d9821fb715a9da23396caee9110'
+    if: github.repository == 'leonidagron/from' && github.event.before == '985c45c276c8630fb4bbc3cef22622dae18916df'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -27,6 +27,12 @@ jobs:
               def redirect_request(self,*args):
                   return None
           def write(name):
+              if name.endswith('.html'):
+                  page=root/name
+                  html=page.read_text()
+                  html=html.replace('447 заведений','443 заведения').replace('31 заведение с пометкой','36 заведений с пометкой')
+                  page.write_text(html.replace('leisure.js?v=17','leisure.js?v=18').replace('explore.js?v=17','explore.js?v=18'))
+                  return
               for attempt in range(3):
                   try:
                       client=urllib.request.build_opener(Direct())
