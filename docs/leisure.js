@@ -8,7 +8,7 @@
   ['art/flat-white-daylight.webp','Флэт уайт в гранёном стакане на террасе'],
   ['art/places-architecture.webp','Архитектурный коллаж с Habitat 67 на набережной Монреаля'],
   ['art/places-park.webp','Пальмовая оранжерея и пруд в садах Кью'],
-  ['art/places-abraxas.webp','Жилой комплекс «Пространства Абраксаса» Рикардо Бофилла'],
+  ['art/places-streets.webp','Парижская улица с велосипедисткой, прохожими и террасой кафе'],
   ['art/places-hotels.webp','Терраса отеля с бассейном у моря']
  ];
  const art=document.body.dataset.collection==='art';
