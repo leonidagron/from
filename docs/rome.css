@@ -1,0 +1,17 @@
+.film-still{position:absolute;inset:0;container-type:size;pointer-events:none;overflow:hidden}
+.hero.rome .film-still{--x:80%}
+.portrait{filter:sepia(.13)}
+.rome-frame{position:absolute;width:max(100cqw,300cqh);height:auto;aspect-ratio:3;top:50%;left:var(--x);transform:translate(calc(-1 * var(--x)),-50%)}
+@media(min-width:781px) and (aspect-ratio>1/1){
+ .movies .scene{container-type:size}
+ .movies .film-still{
+  height:min(146cqw,66%);--x:85%;
+  -webkit-mask-image:linear-gradient(#000 80%,transparent);
+  mask-image:linear-gradient(#000 80%,transparent)
+ }
+}
+@media(max-width:780px),(max-aspect-ratio:1/1){
+ .portrait{transform-origin:1662px 724px;scale:1.13}
+ .movies .rome-frame{max-width:365cqh;left:auto;right:0;transform:translate(max(0px,calc((300cqh - 100cqw) * .22)),-50%)}
+}
+.rome-loading .rome-frame{visibility:hidden}

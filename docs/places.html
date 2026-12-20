@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru" data-theme="dark" data-style="marker">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#191c22">
+<title>Архитектура, парки, районы и отели — Places from Leonid</title>
+<meta name="description" content="Здания, парки, районы, улицы и отели из закладок Леонида Агрона в Google Картах. Выбирай страну и город.">
+<meta property="og:title" content="Архитектура, парки, районы и отели — Places from Leonid">
+<meta property="og:description" content="Здания, парки, районы, улицы и отели из закладок Леонида Агрона в Google Картах. Выбирай страну и город.">
+<link rel="canonical" href="https://leonidagron.github.io/from/places.html">
+<meta property="og:url" content="https://leonidagron.github.io/from/places.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://leonidagron.github.io/from/art/places-architecture.webp">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" href="places.svg" sizes="any" type="image/svg+xml">
+<link rel="preload" href="fonts/leonid-ultra-regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="cinema.css?v=14">
+<link rel="stylesheet" href="leisure.css?v=13">
+<link rel="stylesheet" href="filter-counts.css?v=10">
+</head>
+<body data-collection="food" data-kind="places" data-tab="architecture">
+<div class="landscape" aria-hidden="true"></div>
+<header class="compact-head">
+<button type="button" id="menuToggle" aria-expanded="false" aria-label="Меню" aria-controls="collections">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M3 5.5H21"/><path d="M3 12H21"/><path d="M3 18.5H21"/></svg>
+</button>
+<div id="collections" hidden>
+<a class="menu-caption" href="./" aria-label="From Leonid — все подборки">From Leonid <span>Все подборки</span></a>
+<div id="shelf"></div>
+<div class="menu-label">Мои списки</div>
+<nav aria-label="Мои списки">
+<button data-list="0" aria-pressed="true">Все</button>
+<button data-list="1" aria-pressed="false">Хочу зайти <b>0</b></button>
+<button data-list="2" aria-pressed="false">Уже был <b>0</b></button>
+</nav>
+<details class="prefs"><summary>Настройки</summary><div class="panel">
+<div class="seg"><button data-pref="theme" value="light">Светлая</button><button data-pref="theme" value="dark">Тёмная</button></div>
+<div class="seg"><button data-pref="style" value="marker">Маркер</button><button data-pref="style" value="plain">Строго</button></div>
+</div></details>
+</div>
+</header>
+<div class="hero">
+<picture><img src="art/places-architecture.webp" width="2172" height="724" alt="Habitat 67 на набережной Монреаля" fetchpriority="high"></picture>
+<button class="logo" aria-label="Объёмный логотип Places from Leonid" aria-pressed="false">
+<img src="art/places-serif.webp" width="1774" height="887" alt="Places from Leonid" fetchpriority="high">
+</button>
+</div>
+<main id="catalog" tabindex="-1">
+<div class="collection-nav">
+<div class="kinds" role="group" aria-label="Разделы подборки мест">
+<button data-type="1" aria-pressed="true">Архитектура <b></b></button>
+<button data-type="2" aria-pressed="false">Парки <b></b></button>
+<button data-type="3" aria-pressed="false">Районы и улицы <b></b></button>
+<button data-type="4" aria-pressed="false">Отели <b></b></button>
+</div>
+<div class="intro">
+<p id="placeCount">546 мест из закладок Леонида в Google Картах</p>
+<button id="learn" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.4"/></svg>О подборке</button>
+</div>
+</div>
+<div class="filters">
+<div class="head"><h1 id="resultsTitle">Что посмотрим?</h1>
+<button class="cta" id="random" aria-label="Выбрать случайное место" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2c1.7 0 3.2-1.1 4.5-3.1m5-5.8C15.8 7 17 6 19 6h2m-3-3 3 3-3 3"/></svg><span>Случайное<span class="long"> место</span></span></button></div>
+<form autocomplete="off" aria-label="Фильтры">
+<div class="fields">
+<label class="field"><span>Поиск</span><input id="query" aria-label="Поиск по названию, стране или городу" type="search" placeholder="Название, страна или город" enterkeyhint="search"></label>
+<label class="field select"><span>Страна</span><select id="country"><option value="">Все страны</option></select></label>
+<label class="field select"><span>Город</span><select id="city"><option value="">Все города</option></select></label>
+</div>
+<div class="controls"><div class="place-switches"><label class="only"><input type="checkbox" id="unseen"> Где ещё не был</label><label class="only"><input type="checkbox" id="withPhoto"> С фото</label></div><button id="reset" type="reset" class="link">Сбросить</button></div>
+</form>
+<p id="failure" hidden>Браузер блокирует сохранение. Отметки останутся до закрытия страницы.</p>
+<div class="about"><strong id="progress"></strong><progress id="bar" aria-label="Уже был" max="1" value="0"></progress><span id="stats"></span>
+<p class="help"><b>♡</b> Сохрани на потом.<br>✓ Отметь, где уже был.</p>
+<p class="small">Нажми на название, чтобы открыть карточку места. Отметки сохраняются в этом браузере.</p></div>
+</div>
+<section class="results" aria-labelledby="resultsTitle">
+<div class="subhead"><span id="total" role="status">Загрузка…</span><label class="sorter"><select aria-label="Сортировка" id="sort"><option value="name">По алфавиту</option><option value="city">По городу</option></select></label></div>
+<div class="rows"></div>
+<div class="empty" hidden><p></p><button class="link">Сбросить фильтры</button></div>
+<button id="more" hidden>Показать ещё</button>
+<p class="mobile small">Нажми на название, чтобы открыть карточку места. Отметки сохраняются в этом браузере.</p>
+</section>
+</main>
+<div id="notice" role="status" hidden><span></span><button class="link" hidden>Отменить</button></div>
+<dialog id="aboutList" aria-labelledby="aboutTitle">
+<button id="aboutClose" aria-label="Закрыть" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+<h2 id="aboutTitle">О подборке</h2>
+<p>Иногда я строю прогулку вокруг одного здания. Иногда сохраняю в Google Картах целый район, чтобы потом бродить по его улицам. Здесь я собрал и то и другое, а ещё парки, сады и отели.</p>
+<p>В «Архитектуре» есть музеи, к которым стоит подойти ради самого здания. Выставочные площадки собраны отдельно в разделе «Музеи и галереи».</p>
+<p>В «Отелях» собраны мои закладки. Некоторые из них я сохранил ради архитектуры. Перед поездкой проверь, открыт ли отель и можно ли зайти внутрь.</p>
+<p class="fineprint">Сердечко сохранит выбор на потом, а галочкой можно отметить, где уже был. Эти отметки увидишь только ты в своём браузере.</p>
+<button class="cta" id="browse">К подборке</button>
+</dialog>
+<dialog id="details" aria-labelledby="detailTitle">
+<button type="button" id="dismiss" aria-label="Закрыть" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+<div class="detail-meta"></div><h2 id="detailTitle"></h2>
+<div id="info"></div>
+<div class="services">
+<a id="official" target="_blank" rel="noopener noreferrer" hidden>Подробнее ↗</a>
+<a id="google" target="_blank" rel="noopener noreferrer">Google Карты ↗</a>
+<a id="yandex" target="_blank" rel="noopener noreferrer">Яндекс Карты ↗</a>
+</div>
+</dialog>
+<button id="backFilters" hidden>К фильтрам</button>
+<script src="filter-counts.js?v=17"></script>
+<script src="countries.js?v=12"></script>
+<script src="leisure.js?v=17"></script>
+<script src="shelf.js?v=14"></script>
+</body></html>

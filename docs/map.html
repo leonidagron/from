@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#191c22">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Карта и города — From Leonid</title>
+<meta name="description" content="Кофейни, архитектура, парки и музеи из подборок Леонида на одной карте. Посмотри весь мир, выбери город или найди места рядом с собой.">
+<link rel="icon" href="from.svg" type="image/svg+xml">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="discover.css?v=14">
+<link rel="stylesheet" href="explore.css?v=14">
+</head>
+<body>
+<header><a href="./" class="home" aria-label="На главную From Leonid"><span>←</span> From Leonid</a><nav class="discover" aria-label="По городу"><a href="map.html" data-view="map" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" aria-hidden="true"><path d="M3 5l6-3 6 3 6-3v17l-6 3-6-3-6 3zM9 2v17M15 5v17"/></svg>Карта</a><a href="https://samedistance-leonid.leonid-agron.chatgpt.site/" data-view="distance" target="_blank" rel="noopener noreferrer" title="Сравнить расстояния в SameDistance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" aria-hidden="true"><path d="M8 5h9a3.5 3.5 0 0 1 0 7H7a3.5 3.5 0 0 0 0 7h9"/><circle cx="5" cy="5" r="2.7"/><circle cx="19" cy="19" r="2.7"/></svg>SameDistance</a></nav></header>
+<main>
+<section id="filters" aria-label="Настройки карты">
+ <div class="top"><nav id="atlas" aria-label="Разделы карты"><a data-mode="map" href="map.html">Весь мир</a><a data-mode="cities" href="map.html?view=cities">Города</a><a data-mode="near" href="map.html?view=near">Рядом</a></nav><h1 class="sr-only" id="heading">Карта</h1><button id="clear" hidden>Сбросить</button></div>
+ <div id="geo">
+  <select id="country" aria-label="Страна"><option value="">Все страны</option></select>
+  <select id="city" aria-label="Город"><option value="">Все города</option></select>
+ </div>
+ <div class="search-wrap"><input id="query" type="search" aria-label="Поиск по названию или городу" placeholder="Найти место или город" autocomplete="off"><button type="button" class="erase" aria-label="Очистить поиск" hidden>×</button></div>
+ <div id="layers" role="group" aria-label="Категории"></div>
+ <div id="actions"></div>
+ <p id="note" role="status" hidden></p>
+</section>
+<section id="canvas" aria-label="Интерактивная карта">
+ <div id="map"></div>
+ <button id="fit" title="Вернуться к выборке" aria-label="Вернуться к выборке"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/><circle cx="12" cy="12" r="2"/></svg></button>
+ <button id="credit">Источники</button><span id="tileWarning" hidden>Подложка улиц недоступна</span>
+</section>
+<section id="results" aria-labelledby="counter">
+ <h2 id="counter" role="status">Загружаю места…</h2>
+ <div id="list"></div>
+ <button id="more" hidden>Показать ещё</button>
+</section>
+</main>
+<dialog id="credits"><form method="dialog"><button aria-label="Закрыть">×</button></form>
+<h2>О карте</h2>
+<p>Здесь собраны места из личных списков Леонида. У одного места может быть несколько категорий. Объекты без точной привязки и маршруты Komoot есть в списках городов.</p>
+<p>Метки указывают на заведение, здание или ориентир в районе. Перед выходом проверь часы работы и вход.</p>
+<p>Карта © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). Обзорная карта — <a href="https://www.naturalearthdata.com/">Natural Earth</a>. Метки — Google Карты и открытые источники, в том числе <a href="https://mapcarta.com/">Mapcarta</a> и <a href="https://www.geonames.org/">GeoNames</a>. Ссылки есть в карточках меток.</p>
+<p>В режиме «Рядом» расстояния считаются в браузере. Сайт не сохраняет твоё местоположение. Для загрузки улиц браузер запрашивает у OpenStreetMap фрагменты видимой области.</p></dialog>
+<script src="vendor/leaflet/leaflet.min.js"></script>
+<script src="countries.js?v=12"></script>
+<script src="geo-picker.js?v=13"></script>
+<script src="explore.js?v=17"></script>
+</body></html>

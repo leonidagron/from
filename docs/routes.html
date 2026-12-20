@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru" data-theme="dark" data-style="marker">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#191c22">
+<title>Пешие и велосипедные маршруты — Routes from Leonid</title>
+<meta name="description" content="Из личной коллекции Леонида Агрона в Komoot. 58 пеших и 36 велосипедных маршрутов в 11 странах. Расстояние, время в пути и набор высоты.">
+<meta property="og:title" content="Пешие и велосипедные маршруты — Routes from Leonid">
+<meta property="og:description" content="Из личной коллекции Леонида Агрона в Komoot. 58 пеших и 36 велосипедных маршрутов в 11 странах. Расстояние, время в пути и набор высоты.">
+<link rel="canonical" href="https://leonidagron.github.io/from/routes.html">
+<meta property="og:url" content="https://leonidagron.github.io/from/routes.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://leonidagron.github.io/from/art/routes.webp">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" href="routes.svg" sizes="any" type="image/svg+xml">
+<link rel="preload" href="fonts/leonid-ultra-regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="cinema.css?v=14">
+<link rel="stylesheet" href="leisure.css?v=13">
+<link rel="stylesheet" href="filter-counts.css?v=10">
+<link rel="stylesheet" href="distance.css?v=12">
+</head>
+<body data-collection="routes">
+<svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute"><defs><filter id="tint-routes" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%"><feColorMatrix in="SourceGraphic" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 2.4 -2.4 0 -.22" result="mask"/><feColorMatrix in="SourceGraphic" values=".72 0 .28 0 0   .16 1 -.16 0 0   .14 0 .86 0 0  0 0 0 1 0" result="tint"/><feComposite in="tint" in2="mask" operator="in" result="ink"/><feComposite in="ink" in2="SourceGraphic" operator="over"/></filter></defs></svg>
+<div class="landscape" aria-hidden="true"></div>
+<header class="compact-head">
+<button type="button" id="menuToggle" aria-expanded="false" aria-label="Меню" aria-controls="collections">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M3 5.5H21"/><path d="M3 12H21"/><path d="M3 18.5H21"/></svg>
+</button>
+<div id="collections" hidden>
+<a class="menu-caption" href="./" aria-label="From Leonid — все подборки">From Leonid <span>Все подборки</span></a>
+<div id="shelf"></div>
+<div class="menu-label">Мои списки</div>
+<nav aria-label="Мои списки">
+<button data-list="0" aria-pressed="true">Все</button>
+<button data-list="1" aria-pressed="false">Хочу пройти <b>0</b></button>
+<button data-list="2" aria-pressed="false">Уже был <b>0</b></button>
+</nav>
+<details class="prefs"><summary>Настройки</summary><div class="panel">
+<div class="seg"><button data-pref="theme" value="light">Светлая</button><button data-pref="theme" value="dark">Тёмная</button></div>
+<div class="seg"><button data-pref="style" value="marker">Маркер</button><button data-pref="style" value="plain">Строго</button></div>
+</div></details>
+</div>
+</header>
+<div class="hero">
+<picture><img src="art/routes.webp" width="2172" height="724" alt="Велосипедист и турист на фоне гор" fetchpriority="high"></picture>
+<button class="logo" aria-label="Объёмный логотип Routes from Leonid" aria-pressed="false">
+<img src="art/routes-corsa.webp" width="1774" height="887" alt="Routes from Leonid" fetchpriority="high">
+</button>
+</div>
+<main id="catalog" tabindex="-1">
+<div class="collection-nav">
+<div class="kinds" role="group" aria-label="Как добраться">
+<button data-type="0" aria-pressed="false">Пешком <b></b></button>
+<button data-type="1" aria-pressed="false">На велосипеде <b></b></button>
+</div>
+<div class="intro">
+<p>94 маршрута Леонида из Komoot</p>
+<button id="learn" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.4"/></svg>О подборке</button>
+</div>
+</div>
+<div class="filters">
+<div class="head"><h1 id="resultsTitle">Куда пойдём?</h1>
+<button class="cta" id="random" aria-label="Выбрать случайный маршрут" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2c1.7 0 3.2-1.1 4.5-3.1m5-5.8C15.8 7 17 6 19 6h2m-3-3 3 3-3 3"/></svg><span>Случайный<span class="long"> маршрут</span></span></button></div>
+<form autocomplete="off" aria-label="Фильтры">
+<div class="fields">
+<label class="field"><span>Поиск</span><input id="query" aria-label="Поиск по названию, стране или городу" type="search" placeholder="Название, страна или город" enterkeyhint="search"></label>
+<label class="field select"><span>Страна</span><select id="country"><option value="">Все страны</option></select></label>
+<label class="field select"><span>Город</span><select id="city"><option value="">Все города</option></select></label>
+<label class="field select"><span>Расстояние</span><select id="distance"><option value="">Любая длина</option><option value="short">До 5 км</option><option value="medium">5–15 км</option><option value="long">От 15 км</option></select></label>
+</div>
+<div class="controls"><label class="only"><input type="checkbox" id="unseen"> Где ещё не был</label><button id="reset" type="reset" class="link">Сбросить</button></div>
+</form>
+<p id="failure" hidden>Браузер блокирует сохранение. Отметки останутся до закрытия страницы.</p>
+<div class="about"><strong id="progress"></strong><progress id="bar" aria-label="Уже был" max="1" value="0"></progress><span id="stats"></span>
+<p class="help"><b>♡</b> Сохрани на потом.<br>✓ Отметь, где уже был.</p>
+<p class="small">Нажми на название, чтобы сравнить маршрут со своим. Отметки сохраняются в этом браузере.</p></div>
+</div>
+<section class="results" aria-labelledby="resultsTitle">
+<div class="subhead"><span id="total" role="status">Загрузка…</span><label class="sorter"><select aria-label="Сортировка" id="sort"><option value="km">Сначала короткие</option><option value="kmDesc">Сначала длинные</option><option value="minutes">По времени</option><option value="ascent">По набору высоты</option><option value="name">По алфавиту</option><option value="city">По городу</option></select></label></div>
+<div class="rows"></div>
+<div class="empty" hidden><p></p><button class="link">Сбросить фильтры</button></div>
+<button id="more" hidden>Показать ещё</button>
+<p class="mobile small">Нажми на название, чтобы сравнить маршрут со своим. Отметки сохраняются в этом браузере.</p>
+</section>
+</main>
+<div id="notice" role="status" hidden><span></span><button class="link" hidden>Отменить</button></div>
+<dialog id="aboutList" aria-labelledby="aboutTitle">
+<button id="aboutClose" aria-label="Закрыть" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+<h2 id="aboutTitle">О подборке</h2>
+<p>Я собрал здесь 58 пеших и 36 велосипедных маршрутов в 11 странах. Выбирай по расстоянию, времени в пути и набору высоты.</p><p>Если в Komoot не был указан город, я отметил ближайший населённый пункт. Схемы показывают общую форму маршрута. Точные места старта и финиша скрыты. Перед выходом сверься с картой.</p>
+<p class="fineprint">Сердечко сохранит выбор на потом, а галочкой можно отметить, где уже был. Эти отметки увидишь только ты в своём браузере.</p>
+<button class="cta" id="browse">К подборке</button>
+</dialog>
+<dialog id="details" aria-labelledby="detailTitle">
+<button type="button" id="dismiss" aria-label="Закрыть" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+<div class="detail-meta"></div><h2 id="detailTitle"></h2>
+<div id="info"></div>
+<div class="services">
+<a id="google" target="_blank" rel="noopener noreferrer">Google Карты ↗</a>
+<a id="yandex" target="_blank" rel="noopener noreferrer">Яндекс Карты ↗</a>
+</div>
+</dialog>
+<button id="backFilters" hidden>К фильтрам</button>
+<script src="filter-counts.js?v=17"></script>
+<script src="distance.js?v=12"></script>
+<script src="countries.js?v=12"></script>
+<script src="leisure.js?v=17"></script>
+<script src="shelf.js?v=14"></script>
+</body></html>

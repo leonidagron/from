@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="ru" data-theme="dark" data-style="marker">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#191c22">
+<title>Кино на вечер — Movies from Leonid</title>
+<meta name="description" content="Личная подборка Леонида Агрона из Кинопоиска и истории просмотров Netflix. В каталоге 671 фильм, 135 сериалов и 184 документальных проекта. Выбирай по жанру и году, открывай IMDb и сохраняй на вечер.">
+<meta property="og:title" content="Кино на вечер — Movies from Leonid">
+<meta property="og:description" content="Личная подборка Леонида Агрона из Кинопоиска и истории просмотров Netflix. В каталоге 671 фильм, 135 сериалов и 184 документальных проекта. Выбирай по жанру и году, открывай IMDb и сохраняй на вечер.">
+<link rel="canonical" href="https://leonidagron.github.io/from/movies.html">
+<meta property="og:url" content="https://leonidagron.github.io/from/movies.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://leonidagron.github.io/from/art/marcello-cannes.webp">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" href="favicon.ico?v=3" sizes="16x16 32x32 48x48">
+<link rel="icon" href="play.svg" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/leonid-ultra-regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="cinema.css?v=14">
+<link rel="stylesheet" href="ratings.css?v=10">
+<link rel="stylesheet" href="filter-counts.css?v=10">
+<link rel="stylesheet" href="rome.css?v=17">
+<link rel="preload" as="image" data-rome href="art/marcello-cannes.webp">
+<link rel="preload" as="image" data-rome href="art/marcello-rome.webp">
+<script src="rome.js?v=16"></script>
+</head>
+<body><div class="film" aria-hidden="true"></div><header class="compact-head">
+<button type="button" id="menuToggle" aria-expanded="false" aria-label="Меню" aria-controls="collections">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M3 5.5H21"/><path d="M3 12H21"/><path d="M3 18.5H21"/></svg>
+</button>
+<div id="collections" hidden>
+<a class="menu-caption" href="./" aria-label="From Leonid — все подборки">From Leonid <span>Все подборки</span></a>
+<div id="shelf"></div>
+<div class="menu-label">Мои списки</div>
+<nav aria-label="Мои списки">
+ <button data-tab="0" aria-pressed="true">Все</button>
+ <button data-tab="1">Хочу посмотреть <b id="wanted">0</b></button>
+ <button data-tab="2">Просмотрено <b id="watched">0</b></button>
+</nav>
+<details class="prefs"><summary>Настройки</summary><div class="panel">
+<div class="seg"><button data-pref="theme" value="light">Светлая</button><button data-pref="theme" value="dark">Тёмная</button></div>
+<div class="seg"><button data-pref="style" value="marker">Киноплёнка</button><button data-pref="style" value="plain">Строго</button></div>
+</div></details>
+</div>
+</header>
+<div class="hero rome">
+  <div class="film-still" role="img" aria-label="Марчелло Мастроянни смотрит поверх тёмных очков на фоне крыш Рима">
+<svg class="rome-frame" viewBox="0 0 2172 724" aria-hidden="true" focusable="false">
+<defs>
+ <linearGradient id="sunInk" x2="0.35" y2="1"><stop stop-color="#ffce03"/><stop offset="1" stop-color="#efb000"/></linearGradient>
+ <linearGradient id="depth" x2="0" y2="1"><stop stop-color="#16130d" stop-opacity="0"/><stop offset="1" stop-color="#16130d" stop-opacity=".85"/></linearGradient>
+ <clipPath id="west"><path d="M1437 451L1510 340H1646V724H1437Z"/></clipPath>
+ <clipPath id="east"><path d="M1645 250H1905L1944 585V724H1645Z"/></clipPath>
+ <image id="rome" href="art/marcello-rome.webp" width="2172" height="724"/>
+</defs>
+<use href="#rome"/>
+<g clip-path="url(#west)"><use href="#rome" transform="translate(2874 -24) scale(-1 1.035)"/></g>
+<g clip-path="url(#east)"><use href="#rome" transform="translate(4505 0) scale(-1.32 1)"/></g>
+<rect y="493" width="2172" height="231" fill="url(#depth)"/>
+<circle cx="1635" cy="266" r="248" fill="url(#sunInk)"/>
+<path d="M1360 281Q1570 228 1622 268Q1652 305 1412 403" stroke="#ffda16" opacity=".8" fill="none" stroke-width="14" stroke-linecap="round"/>
+<g class="portrait" transform="translate(1415 149)">
+ <clipPath id="jacket"><path d="M0 0H575V400L532 387Q562 401 567 458L575 575H0Z"/></clipPath>
+ <image href="art/marcello-cannes.webp" width="575" height="575" clip-path="url(#jacket)"/>
+</g>
+</svg></div>
+  <button type="button" class="logo" aria-label="Объёмный логотип Movies from Leonid" aria-pressed="false"><img src="art/movies-3d.webp" width="1774" height="887" alt=""><img src="art/movies.webp" width="1774" height="887" alt="Movies from Leonid"></button>
+</div>
+<main id="catalog" tabindex="-1">
+<div class="collection-nav">
+<div class="kinds" role="group" aria-label="Тип кино">
+ <button data-kind="0" aria-pressed="true">Фильмы <b>671</b></button>
+ <button data-kind="1" aria-pressed="false">Сериалы <b>135</b></button>
+ <button data-kind="2" aria-pressed="false">Документальное <b>184</b></button>
+</div>
+<div class="intro">
+ <p>990 названий из Кинопоиска и Netflix</p>
+ <button id="learn" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.4"/></svg>О подборке</button>
+</div>
+</div>
+<div class="filters">
+<div class="head"><h1 id="resultsTitle">Что посмотрим?</h1>
+<button class="cta" id="random" aria-label="Выбрать случайный фильм"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2c1.7 0 3.2-1.1 4.5-3.1m5-5.8C15.8 7 17 6 19 6h2m-3-3 3 3-3 3"/></svg><span>Случайный<span class="long"> фильм</span></span></button></div>
+<form autocomplete="off" aria-label="Фильтры">
+<div class="fields">
+<label class="field"><span>Поиск</span><input id="query" aria-label="Поиск по названию, режиссёру или актёру" type="search" placeholder="Название, режиссёр, актёр" enterkeyhint="search"></label>
+<label class="field select"><span>Жанр</span><select id="genre"><option value="">Все жанры</option></select></label>
+<label class="field select"><span>Год выпуска</span><select id="year"><option value="">Все годы</option></select></label>
+</div>
+<div class="sources" role="group" aria-label="Источник подборки">
+ <button type="button" data-source="0" aria-pressed="true">Все источники</button>
+ <button type="button" data-source="1" aria-pressed="false">Кинопоиск</button>
+ <button type="button" data-source="2" aria-pressed="false">Netflix</button>
+</div>
+<div class="controls"><label class="only"><input type="checkbox" id="unseen"> Только непросмотренные</label><button id="reset" type="reset" class="link">Сбросить</button></div>
+</form>
+<p id="failure" hidden>Браузер блокирует сохранение. Отметки останутся до закрытия страницы.</p>
+<div class="about"><strong id="progress"></strong><progress id="bar" aria-label="Просмотрено фильмов" max="780" value="0"></progress><span id="stats"></span>
+<p class="help"><b>♡</b> Сохрани на потом.<br>✓ Отметь то, что уже видел.</p>
+<p class="small desktop">Нажми на название, чтобы открыть карточку. Отметки сохраняются в этом браузере.</p></div>
+</div>
+<section class="results" aria-labelledby="resultsTitle">
+<div class="subhead"><span id="total" role="status"></span><label class="sorter"><select aria-label="Сортировка" id="sort">
+ <option value="new">Сначала новые</option><option value="old">Сначала старые</option>
+ <optgroup label="По рейтингу">
+  <option value="imdb" aria-label="IMDb по убыванию">IMDb ↓</option>
+  <option value="imdb-asc" aria-label="IMDb по возрастанию">IMDb ↑</option>
+  <option value="kinopoisk" aria-label="Кинопоиск по убыванию">Кинопоиск ↓</option>
+  <option value="kinopoisk-asc" aria-label="Кинопоиск по возрастанию">Кинопоиск ↑</option>
+ </optgroup>
+ <option value="abc">По алфавиту</option><option value="genre">По жанрам</option>
+</select></label></div>
+<div id="pick" hidden><div class="topline"><span class="eyebrow">Выбор на вечер</span><button aria-label="Убрать выбор" id="closePick">×</button></div><div id="picked"></div></div>
+<div class="rows"></div>
+<div class="empty" hidden><p></p><button class="link"></button></div>
+<button id="more" hidden>Показать ещё</button>
+<p class="mobile small">Нажми на название, чтобы открыть карточку. Отметки сохраняются в этом браузере.</p>
+</section>
+</main>
+<div id="notice" role="status" hidden><span></span><button class="link" hidden>Отменить</button></div>
+<dialog id="aboutList" aria-labelledby="aboutTitle">
+ <button id="aboutClose" aria-label="Закрыть" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+ <h2 id="aboutTitle">Как появилась подборка</h2>
+ <p>Я Леонид Агрон. Сначала я собрал список фильмов для друга, а потом решил поделиться им со всеми, кто тоже подолгу выбирает кино на вечер.</p>
+ <p>В основе подборки — мои отметки на Кинопоиске и история просмотров Netflix за 2019–2026 годы. Я объединил эпизоды в сериалы и убрал повторы между списками. В разделе «Документальное» собраны и отдельные фильмы, и многосерийные истории. Их можно отфильтровать по формату.</p>
+ <p>За один вечер можно пересмотреть «Амели», а на выходные оставить сериал «Джентльмены». Нажми на название, чтобы узнать, кто снял фильм и кто в нём играет. Нажми на рейтинг, чтобы открыть страницу фильма или сериала на IMDb или Кинопоиске.</p>
+ <p class="fineprint">Сердечко добавит название в «Хочу посмотреть», галочка — в «Просмотрено». Твои отметки хранятся в этом браузере. В истории Netflix учтены и начатые просмотры. Рейтинги IMDb и Кинопоиска (КП) по десятибалльной шкале загружены 19 декабря 2026 года. Если у фильма нет подтверждённой оценки, она пропущена.</p>
+ <p class="fineprint">Портрет Марчелло Мастроянни на обложке восстановлен с помощью ИИ по <a href="https://www.festival-cannes.com/en/2014/the-67th-festival-poster/" target="_blank" rel="noopener noreferrer">афише Каннского фестиваля 2014 года</a> и кадру из фильма Федерико Феллини «8½». Афиша © FDC / Lagency / Taste.</p>
+ <button class="cta" id="browse">К подборке</button>
+</dialog>
+<dialog id="details" aria-labelledby="detailTitle">
+ <div class="detail-inner">
+  <button type="button" id="dismiss" aria-label="Закрыть" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+  <div class="cover">
+   <div class="cover-copy" aria-hidden="true"><strong id="coverName"></strong><span id="coverYear"></span></div>
+   <div id="poster"></div>
+  </div>
+  <div class="detail-body">
+   <div class="detail-heading">
+    <div class="detail-meta" id="detailMeta"></div>
+    <h2 id="detailTitle"></h2>
+    <p id="detailOriginal" lang="en"></p>
+    <div id="detailRatings" class="ratings"></div>
+   </div>
+   <dl>
+    <div><dt id="directorLabel">Режиссёр</dt><dd id="director"></dd></div>
+    <div><dt id="castLabel">В ролях</dt><dd id="cast"></dd></div>
+   </dl>
+   <div class="services">
+    <a id="imdbLink" target="_blank" rel="noopener noreferrer">IMDb</a>
+    <a id="kpLink" target="_blank" rel="noopener noreferrer">Кинопоиск</a>
+    <a id="netflixLink" target="_blank" rel="noopener noreferrer">Netflix</a>
+   </div>
+  </div>
+ </div>
+</dialog>
+<button id="backFilters" hidden>К фильтрам</button>
+<script src="filter-counts.js?v=17"></script>
+<script src="shelf.js?v=14"></script>
+<script src="catalog.js?v=10"></script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const q=$('#query'),g=$('#genre'),y=$('#year'),sort=$('#sort'),unseen=$('#unseen');
+const key='kino514-v1',preferences='same-kino-prefs',root=document.documentElement;
+const load=(k)=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch{return {}}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{$('#failure').hidden=false}};
+let marks=load(key),prefs=load(preferences),tab=0,limit=30,selected=null,filtered=[],timer;
+const id=m=>m[13]||m[3]||m[0],state=m=>marks[id(m)]||0;
+const imdbUrl=m=>'https://www.imdb.com/title/'+m[6]+'/'+(m[15]?'episodes/?season='+m[15]:'');
+const sourceKeys=['all','kinopoisk','netflix'];
+let source=Math.max(0,sourceKeys.indexOf(new URLSearchParams(location.search).get('source')));
+const inSource=m=>!source||Boolean(m[14]&source);
+const cap=t=>t?t[0].toUpperCase()+t.slice(1):'';
+const norm=t=>t.toLowerCase().replaceAll('ё','е').normalize('NFD').replace(/[\u0300-\u0308]/g,'').replace(/[^\p{L}\p{N}+]+/gu,' ').trim();
+const plural=(n,one,few,many)=>n+' '+(n%100>=11&&n%100<=14?many:n%10===1?one:n%10>=2&&n%10<=4?few:many);
+
+const kinds=['Фильмы','Сериалы','Документальное'];
+const category=m=>m[2]==='документальный'?2:m[11];
+const format=m=>m[11]===2?'Сериалы':'Фильмы';
+const groups=kinds.map((_,i)=>db.filter(m=>category(m)===i));
+const queries=new Map(db.map(m=>[m,norm([m[0],m[7],m[4],m[5]].join(' '))]));
+let kind=0, collection=groups[0];
+const films=n=>kind===0?plural(n,'фильм','фильма','фильмов'):kind===1?plural(n,'сериал','сериала','сериалов'):plural(n,'название','названия','названий');
+function chooseKind(index){
+ kind=index;collection=groups[kind].filter(inSource);
+ $$('[data-source]').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.source===source)));
+ $$('[data-kind]').forEach((el,i)=>{
+  el.setAttribute('aria-pressed',String(i===kind));
+  el.querySelector('b').textContent=groups[i].filter(inSource).length;
+ });
+ g.previousElementSibling.textContent=kind===2?'Формат':'Жанр';
+ const genres=[...new Set(collection.map(m=>kind===2?format(m):m[2]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru'));
+ const years=[...new Set(collection.map(m=>m[1]).filter(Number.isInteger))].sort((a,b)=>b-a);
+ const decades=[...new Set(years.map(n=>Math.floor(n/10)*10))];
+ $('#stats').textContent=(kind===2?plural(collection.filter(m=>!m[11]).length,'фильм','фильма','фильмов')+' · '+plural(collection.filter(m=>m[11]).length,'сериал','сериала','сериалов'):plural(genres.length,'жанр','жанра','жанров'))+(years.length?' · '+years.at(-1)+'–'+years[0]:'');
+ g.replaceChildren(new Option(genres.length===1?cap(genres[0]):kind===2?'Все форматы':'Все жанры',''));
+ g.disabled=genres.length===1;
+ if(genres.length>1)genres.forEach(t=>g.add(new Option(cap(t),t)));
+ y.replaceChildren(new Option('Все годы',''));
+ if(decades.length>1)addYears('Десятилетия',decades,n=>n+'-е');
+ addYears('Точный год',years,n=>String(n));
+ if(collection.some(m=>!m[1]))y.add(new Option('Год не указан','unknown'));
+ $('#random .long').textContent=kind===2?' выбор':kind?' сериал':' фильм';
+ $('#random').setAttribute('aria-label',kind===2?'Выбрать случайный фильм или сериал':kind?'Выбрать случайный сериал':'Выбрать случайный фильм');
+ $('#bar').setAttribute('aria-label','Просмотрено · '+kinds[kind]);
+ sort.querySelector('[value=genre]').textContent=kind===2?'По формату':'По жанрам';
+ const u=new URL(location.href);
+ if(kind)u.searchParams.set('kind',kind===2?'docs':'series');else u.searchParams.delete('kind');
+ try{history.replaceState(null,'',u)}catch{}
+ refresh();
+}
+function addYears(name,items,fmt){
+ const group=document.createElement('optgroup');group.label=name;
+ items.forEach(t=>group.append(new Option(fmt(t),fmt(t))));y.append(group)
+}
+const aboutList=$('#aboutList');
+$('#learn').onclick=()=>{aboutList.showModal();aboutList.scrollTop=0};
+$('#browse').onclick=$('#aboutClose').onclick=()=>aboutList.close();
+aboutList.onclick=e=>{
+ if(e.target!==aboutList)return;
+ const r=aboutList.getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)aboutList.close();
+};
+const details=$('#details');
+let stopPoster=()=>{};
+function posterFor(film) {
+  stopPoster();
+  const [title,,,key,,,imdb,,,art,,,kp]=film;
+  const kpId=key||kp;
+  const paths=[
+    'art/posters/'+imdb+'.webp',
+    art,
+    imdb && 'https://images.metahub.space/poster/medium/'+imdb+'/img',
+    kpId && 'https://st.kp.yandex.net/images/film_iphone/iphone360_'+kpId+'.jpg',
+    kpId && 'https://st.kp.yandex.net/images/film_big/'+kpId+'.jpg'
+  ].filter(Boolean);
+  const target=$('#poster');
+  target.replaceChildren();
+  let active=true,timeout;
+  function tryNext(){
+    if(!active||!paths.length)return;
+    const img=new Image();
+    img.referrerPolicy='no-referrer';img.fetchPriority='high';
+    img.alt='Постер «'+title+'»';
+    const fallback=()=>{
+      clearTimeout(timeout);
+      img.onload=img.onerror=null;
+      if(active)tryNext();
+    };
+    img.onload=()=>{
+      if(!active)return;
+      if((img.naturalWidth===208&&img.naturalHeight===304)||img.naturalWidth<100||img.naturalHeight<img.naturalWidth*1.12)return fallback();
+      clearTimeout(timeout);
+      target.replaceChildren(img);
+    };
+    img.onerror=fallback;
+    timeout=setTimeout(fallback,3500);
+    img.src=paths.shift();
+  }
+  stopPoster=()=>{active=false;clearTimeout(timeout)};
+  tryNext();
+}
+function setService(sel, name, url, search=false){
+ const el=$(sel);
+ el.href=url;
+ el.textContent=name;
+ el.title=(search?'Поиск':'Открыть')+(name==='Кинопоиск'?' на Кинопоиске':' на '+name);
+ el.setAttribute('aria-label', el.title);
+ if(search)el.insertAdjacentHTML('beforeend','<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10" cy="10" r="6.8"/><path d="m15.4 15.4 5 5"/></svg>');
+}
+function showDetails(m) {
+ const [title,year,genre,kpId,dir,cast,imdb,orig,netflix,art,eps,kind,additionalKP]=m,kp=kpId||additionalKP;
+ $('#detailTitle').textContent=$('#coverName').textContent=title;
+ $('#coverYear').textContent=year||'';
+ $('#detailMeta').textContent=[year,category(m)===2?(kind?'Документальный сериал':'Документальный фильм'):cap(genre),eps?plural(eps,'серия','серии','серий'):''].filter(Boolean).join(' · ');
+ $('#detailOriginal').textContent=orig;
+ $('#detailOriginal').hidden=!orig||norm(orig)===norm(title);
+ $('#detailRatings').replaceChildren(...makeRatings(m,true));
+ $('#details dl').hidden=!dir&&!cast;
+ $('#director').parentElement.hidden=!dir;
+ $('#cast').parentElement.hidden=!cast;
+ $('#directorLabel').textContent=m[16]||(dir.includes(',')?'Режиссёры':'Режиссёр');
+ $('#director').textContent=dir;
+ $('#castLabel').textContent=['документальный','реалити'].includes(genre)?'В кадре и за кадром':(['мультфильм','аниме'].includes(genre)?'Роли озвучили':'В ролях');
+ $('#cast').textContent=cast;
+ setService('#imdbLink','IMDb',imdb?imdbUrl(m):'https://www.imdb.com/find/?q='+encodeURIComponent(orig||title),!imdb);
+ setService('#kpLink','Кинопоиск',kp?'https://www.kinopoisk.ru/'+(kind?'series':'film')+'/'+kp+'/':'https://www.kinopoisk.ru/index.php?kp_query='+encodeURIComponent(title+' '+year),!kp);
+ setService('#netflixLink','Netflix',netflix?'https://www.netflix.com/title/'+netflix:'https://www.netflix.com/search?q='+encodeURIComponent(orig||title),!netflix);
+ posterFor(m);
+ details.showModal();
+ details.scrollTop=0;
+}
+$('#dismiss').onclick=()=>details.close();
+details.addEventListener('close',()=>{stopPoster();$('#poster').replaceChildren();const url=new URL(location.href);if(url.searchParams.has('title')){url.searchParams.delete('title');history.replaceState(null,'',url)}});
+details.addEventListener('click',e=>{
+ if(e.target!==details)return;
+ const r=details.getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)details.close();
+});
+
+function applyPrefs(){
+ root.dataset.theme=prefs.theme==='light'?'light':'dark';root.dataset.style=prefs.style==='plain'?'plain':'marker';
+ $('meta[name=theme-color]').content=root.dataset.theme==='dark'?'#191c22':'#faf6ec';
+ $$('[data-pref]').forEach(b=>b.setAttribute('aria-pressed',String(root.dataset[b.dataset.pref]===b.value)));
+}
+applyPrefs();
+$$('[data-pref]').forEach(b=>b.onclick=()=>{prefs[b.dataset.pref]=b.value;save(preferences,prefs);applyPrefs()});
+document.addEventListener('click',e=>{if(!e.target.closest('.prefs'))$('.prefs').open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('.prefs').open=false});
+const logo=$('.logo');
+logo.onclick=()=>{logo.setAttribute('aria-pressed',String(logo.classList.toggle('alt')))};
+logo.addEventListener?.('pointerenter',e=>{if(e.pointerType==='mouse')logo.classList.add('hover')});
+logo.addEventListener?.('pointerleave',()=>logo.classList.remove('hover'));
+function notice(msg,undo){
+ clearTimeout(timer);$('#notice span').textContent=msg;$('#notice').hidden=false;
+ let b=$('#notice button');b.hidden=!undo;b.onclick=()=>{if(undo)undo();$('#notice').hidden=true};
+ timer=setTimeout(()=>$('#notice').hidden=true,4200);
+}
+function makeRatings(m,detail=false){
+ const kp=m[3]||m[12];
+ const scores=[];
+ for(const [name,value,url,style] of [
+   ['IMDb',m[17],imdbUrl(m),'imdb-score'],
+   ['Кинопоиск',m[18],kp?'https://www.kinopoisk.ru/'+(m[11]?'series':'film')+'/'+kp+'/':'','kp-score']
+ ]){
+  if(!value||!url)continue;
+  const item=document.createElement(detail?'span':'a');
+  const label=document.createElement('span');
+  label.className='rate-tag';
+  label.textContent=name==='Кинопоиск'?'КП':name;
+  item.className='rating '+style;
+  const number=value.toFixed(1).replace('.',',');
+  item.append(label,number);
+  item.title=name+' · '+number+' из 10';
+  item.setAttribute('aria-label',name+', '+number+' из 10 — '+m[0]);
+  if(!detail){item.href=url;item.target='_blank';item.rel='noopener noreferrer'}
+  scores.push(item);
+ }
+ return scores;
+}
+function row(m){
+ const [title,year,genre,kp]=m;
+ const el=document.createElement('article');el.className='row film-row'+(state(m)===2?' seen':'');
+ el.innerHTML='<button type="button" class="movie" aria-haspopup="dialog"><strong></strong></button><button class="row-action"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7 3.4 12A5.85 5.85 0 0 1 12 4.1 5.85 5.85 0 0 1 20.6 12Z"/></svg></button><label class="check"><input type="checkbox"></label>';
+ const [a,b,l]=el.children,c=l.firstChild;
+ a.firstChild.textContent=title;
+ if(m[7] && norm(m[7])!==norm(title)){
+  const en=document.createElement('span');
+  en.className='english';en.lang='en';en.textContent=m[7];a.append(en);
+ }
+ a.onclick=()=>showDetails(m);
+ const info=document.createElement('div'),yearLabel=document.createElement('span'),ratings=document.createElement('div');
+ info.className='film-info';yearLabel.className='film-year';ratings.className='ratings';
+ const description=category(m)===2?(m[11]===2?(m[10]?plural(m[10],'серия','серии','серий'):'Сериал'):'Фильм'):cap(genre);
+ yearLabel.textContent=[year,description].filter(Boolean).join(' · ');
+ ratings.append(...makeRatings(m));info.append(yearLabel,ratings);el.insertBefore(info,b);
+ b.title='Хочу посмотреть';b.setAttribute('aria-label',b.title+' — '+title);b.setAttribute('aria-pressed',String(state(m)===1));
+ c.checked=state(m)===2;l.title='Просмотрено';c.setAttribute('aria-label',l.title+' — '+title);
+ function mark(v){
+  const before=state(m),next=before===v?0:v;
+  const prevTop=el.getBoundingClientRect().top,keyboard=el.contains(document.activeElement);
+  marks[id(m)]=next;save(key,marks);
+  let replacement=row(m);el.replaceWith(replacement);
+  if(tab||unseen.checked){draw();notice(next===2?'Отмечено как просмотренное':next===1?'В списке на вечер':'Отметка снята',()=>{marks[id(m)]=before;save(key,marks);draw()})}
+  else {updateCounts();if(keyboard)replacement.querySelector(v===2?'input':'.row-action').focus({preventScroll:true});if(Math.abs(replacement.getBoundingClientRect().top-prevTop)>5)replacement.scrollIntoView({block:'nearest'})}
+ }
+ b.onclick=()=>mark(1);c.onchange=()=>mark(2);return el
+}
+function updateCounts(){
+ const done=collection.filter(m=>state(m)===2).length,want=collection.filter(m=>state(m)===1).length;
+ $('#progress').textContent='Просмотрено '+done+' из '+collection.length;$('#bar').max=collection.length;$('#bar').value=done;$('#wanted').textContent=want;$('#watched').textContent=done;
+ $('#reset').disabled=!(sort.value!=='new'||source||q.value||g.value||y.value||unseen.checked);$('#random').disabled=!filtered.some(m=>tab===2||state(m)!==2);
+}
+function compareFilms(order){
+ const byName=(a,b)=>a[0].localeCompare(b[0],'ru',{numeric:true})||(b[1]||0)-(a[1]||0);
+ const score=order==='imdb'||order==='imdb-asc'?17:order==='kinopoisk'||order==='kinopoisk-asc'?18:null;
+ if(score!==null){
+  const direction=order.endsWith('-asc')?1:-1;
+  return (a,b)=>{
+   const x=a[score],y=b[score];
+   if(x==null||y==null)return (x==null)-(y==null)||byName(a,b);
+   return (x-y)*direction||byName(a,b)
+  }
+ }
+ if(order==='new'||order==='old')return (a,b)=>{
+  if(!a[1]!==!b[1])return a[1]?-1:1;
+  return (order==='new'?b[1]-a[1]:a[1]-b[1])||byName(a,b)
+ };
+ if(order==='genre')return (a,b)=>(kind===2?a[11]-b[11]:a[2].localeCompare(b[2],'ru'))||byName(a,b);
+ return byName
+}
+function syncOrder(){
+ const u=new URL(location.href);
+ if(sort.value==='new')u.searchParams.delete('sort');else u.searchParams.set('sort',sort.value);
+ try{history.replaceState(null,'',u)}catch{}
+}
+function filterFilms(){
+ const search=norm(q.value),genre=g.value,year=y.value;
+ const genreTotals=new Map(),yearTotals=new Map();
+ const count=(totals,value)=>totals.set(value,(totals.get(value)||0)+1);
+ // Each menu counts matches from the other filters, before pagination.
+ const matches=collection.filter(m=>{
+  if(tab?state(m)!==tab:unseen.checked&&state(m)===2)return false;
+  if(search&&!queries.get(m).includes(search))return false;
+  const tag=kind===2?format(m):m[2];
+  const exact=m[1]?String(m[1]):'unknown';
+  const decade=m[1]?Math.floor(m[1]/10)*10+'-е':null;
+  const inGenre=!genre||genre===tag;
+  const inYear=!year||year===exact||year===decade;
+  if(inYear){
+   count(genreTotals,'');
+   if(tag)count(genreTotals,tag);
+  }
+  if(inGenre){
+   count(yearTotals,'');
+   count(yearTotals,exact);
+   if(decade)count(yearTotals,decade);
+  }
+  return inGenre&&inYear;
+ });
+ updateFilterOptions(g,genreTotals,g.disabled?genreTotals.get(''):availableCount(genreTotals));
+ updateFilterOptions(y,yearTotals,availableCount(yearTotals,value=>/^\d{4}$/.test(value)));
+ return matches;
+}
+function draw(){
+ filtered=filterFilms();
+ filtered.sort(compareFilms(sort.value));
+ $$('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(tab===+b.dataset.tab)));
+ $('.only').hidden=tab!==0;
+ $('#resultsTitle').textContent=['Что посмотрим?','Хочу посмотреть','Просмотрено'][tab];
+ $('#total').textContent=films(filtered.length);updateCounts();
+ if(!filtered.includes(selected))selected=null;
+ $('#pick').hidden=!selected;
+ $('#picked').replaceChildren(...(selected?[row(selected)]:[]));
+ const list=filtered.filter(m=>m!==selected);
+ $('.rows').replaceChildren(...list.slice(0,limit).map(row));$('#more').hidden=list.length<=limit;
+ $('.empty').hidden=!!filtered.length;
+ if(!filtered.length){
+  const noMarks=tab&&!collection.some(m=>state(m)===tab);
+  $('.empty p').textContent=noMarks?(tab===1?'Здесь появятся названия, которые ты отметишь сердечком.':'Отметь галочкой то, что уже посмотрел.'):'По этим условиям ничего не нашлось.';
+  $('.empty button').textContent=noMarks?kinds[kind]:'Сбросить фильтры';$('.empty button').onclick=()=>noMarks?go(0):resetFilters()
+ }
+}
+function refresh(){limit=30;selected=null;draw()}
+function reveal(){if($('.results').getBoundingClientRect().top<85||$('.results').getBoundingClientRect().top>window.innerHeight*0.65)$('.results').scrollIntoView({block:'start'})}
+function go(n){q.value='';g.value='';y.value='';unseen.checked=false;tab=n;refresh()}
+$$('[data-tab]').forEach(b=>b.onclick=()=>{go(+b.dataset.tab);$('main').scrollIntoView({block:'start'})});
+function resetFilters(){sort.value='new';syncOrder();q.value='';unseen.checked=false;useSource(0)}
+function useSource(next){
+ source=next;
+ if(!groups[kind].some(inSource))kind=0;
+ const url=new URL(location.href);
+ if(next)url.searchParams.set('source',sourceKeys[next]);else url.searchParams.delete('source');
+ try{history.replaceState(null,'',url)}catch{}
+ chooseKind(kind);
+}
+$$('[data-source]').forEach(b=>b.onclick=()=>{if(+b.dataset.source!==source)useSource(+b.dataset.source)});
+$$('[data-kind]').forEach(b=>b.onclick=()=>{
+ const next=+b.dataset.kind;
+ if(source&&!groups[next].some(inSource))useSource(0);
+ chooseKind(next);
+ if($('main').getBoundingClientRect().top>window.innerHeight*.66)$('main').scrollIntoView({block:'start'});
+});
+
+$('#backFilters').onclick=()=>{$('main').scrollIntoView({block:'start'});$('#genre').focus({preventScroll:true})};
+window.addEventListener('scroll',()=>{$('#backFilters').hidden=$('form').getBoundingClientRect().bottom>0},{passive:true});
+$('form').onreset=e=>{e.preventDefault();resetFilters()};
+$('form').onsubmit=e=>{e.preventDefault();q.blur();reveal()};
+q.oninput=g.onchange=y.onchange=unseen.onchange=refresh;
+sort.onchange=()=>{syncOrder();refresh()};
+$('#more').onclick=()=>{limit+=30;draw()};
+$('#random').onclick=()=>{
+ let pool=filtered.filter(m=>tab===2||state(m)!==2);if(!pool.length)return;
+ if(pool.length>1)pool=pool.filter(m=>m!==selected);
+ selected=pool[Math.floor(Math.random()*pool.length)];draw();reveal();
+ $('#picked .movie').focus({preventScroll:true});
+};
+$('#closePick').onclick=()=>{selected=null;draw()};
+window.addEventListener('storage',e=>{if(e.key===key){marks=load(key);draw()}if(e.key===preferences){prefs=load(preferences);applyPrefs()}});
+const entry=new URLSearchParams(location.search);
+if(Array.from(sort.options).some(option=>option.value===entry.get('sort')))sort.value=entry.get('sort');
+const oldLinks={
+  "tt4154866": "tt4154756",
+  "tt5866624": "tt5865326",
+  "tt34979382": "tt34977130",
+  "tt14807308": "tt11198810",
+  "tt13975068": "tt13871094",
+  "tt34701132": "tt18224682",
+  "tt8178674": "tt0388644",
+  "tt10217640": "tt9151230",
+  "tt10916238": "tt10888876"
+};
+const requested=entry.get('title');
+const focusTitle=db.find(m=>m[6]===(oldLinks[requested]||requested));
+chooseKind(focusTitle?category(focusTitle):entry.get('kind')==='docs'?2:entry.get('kind')==='series'?1:0);
+if(focusTitle)showDetails(focusTitle);
+</script></body></html>
