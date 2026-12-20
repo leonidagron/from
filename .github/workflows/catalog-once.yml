@@ -1,0 +1,60 @@
+name: Verify From Leonid catalog update
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/catalog-once.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'leonidagron/from' && github.event.before == 'ba4152c2ac652d9821fb715a9da23396caee9110'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify the approved static snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PYTHON'
+          import hashlib,urllib.request,time
+          from concurrent.futures import ThreadPoolExecutor
+          from pathlib import Path
+          origin='https://from.leonid-agron.chatgpt.site/'
+          root=Path('docs')
+          paths=['art.html', 'cafes.json', 'explore.js', 'facades/03772e400e1e15.webp', 'facades/03b01f2d4c6a83.webp', 'facades/03b0dcafb9f11e.webp', 'facades/05a1eb44ebf8cc.webp', 'facades/0777416e31dfb5.webp', 'facades/07888abc1cb8e0.webp', 'facades/0860da0d0633d3.webp', 'facades/0915afc53b2715.webp', 'facades/0ccfd772b843d3.webp', 'facades/0d125343bf132c.webp', 'facades/11d6ace1ea9f50.webp', 'facades/11fbeaa389080c.webp', 'facades/12686fbf16aba3.webp', 'facades/12e456f77e4e5c.webp', 'facades/1415fa79f21a28.webp', 'facades/191d488c596edc.webp', 'facades/19e613576f28f7.webp', 'facades/1be9981cfef814.webp', 'facades/201abd49ace7c9.webp', 'facades/20a80579713d9b.webp', 'facades/20d1b354e75feb.webp', 'facades/21644a5cb165e3.webp', 'facades/21aff92ffc75ea.webp', 'facades/2478d9ecb43cb5.webp', 'facades/310447eacb6018.webp', 'facades/34e52f3e2891cd.webp', 'facades/3a30f2e0e80af5.webp', 'facades/3b7b363f8b9c44.webp', 'facades/40c61dcd446fe5.webp', 'facades/40edbcb0cb0445.webp', 'facades/418e6220170784.webp', 'facades/435310731296da.webp', 'facades/4519cf8fbad72c.webp', 'facades/468a2a89051642.webp', 'facades/46b8a419f153af.webp', 'facades/480636d7c92474.webp', 'facades/484416c436d782.webp', 'facades/48cd7d4d35adc8.webp', 'facades/4908cb2088ad00.webp', 'facades/491cd1aae09671.webp', 'facades/49ea79ebd70fb0.webp', 'facades/4b7b2bd3a47517.webp', 'facades/5240312043fa08.webp', 'facades/534d9f1e9f49a5.webp', 'facades/53ee1d6da0c00e.webp', 'facades/5914bf33203eab.webp', 'facades/5976f506457778.webp', 'facades/5ec3d858398ea1.webp', 'facades/5fb944f27ba709.webp', 'facades/61f9362491edd9.webp', 'facades/620caac6086018.webp', 'facades/6578316d05427f.webp', 'facades/6a212f28c529f5.webp', 'facades/6ee56aa2df5233.webp', 'facades/72992cb69752d1.webp', 'facades/733aba95fa87b9.webp', 'facades/788b178822a8d6.webp', 'facades/7bd944c70475f4.webp', 'facades/8065e7597aa8c4.webp', 'facades/826d68677e3686.webp', 'facades/82dd339dade502.webp', 'facades/8495cf60b3da2b.webp', 'facades/8b11281b9c85fc.webp', 'facades/8db8d0adedc47f.webp', 'facades/916e27db5ffa4b.webp', 'facades/932a7d0679fff0.webp', 'facades/9f263748ea563b.webp', 'facades/a1931967227f4e.webp', 'facades/a3922bee881cbe.webp', 'facades/a487c25f0e9018.webp', 'facades/a490ef535052bc.webp', 'facades/a53a7e224c58a0.webp', 'facades/a879b97005771c.webp', 'facades/b147d5f9a18c41.webp', 'facades/b4ceaf2eab911f.webp', 'facades/b88f160d890fc1.webp', 'facades/bcd52704aaf49b.webp', 'facades/c6103def2355d9.webp', 'facades/c6541f2cbde4ac.webp', 'facades/c8040f2dfd4c9a.webp', 'facades/c9e066ef92b13b.webp', 'facades/cc2cd69bc82d60.webp', 'facades/cc45529ad7b17b.webp', 'facades/d0376977468208.webp', 'facades/d0b07fb928beb6.webp', 'facades/d39d89ffcc7644.webp', 'facades/d54f38d6f0e48a.webp', 'facades/dd6535e23aea60.webp', 'facades/dd8f9422c597d0.webp', 'facades/de1bb52092ca9f.webp', 'facades/e0929e1144d228.webp', 'facades/e4ab6be44e74ff.webp', 'facades/eeae708551322b.webp', 'facades/f381ab911034c6.webp', 'facades/f6beb32bfda1fb.webp', 'facades/fa05249a8963de.webp', 'facades/fcb3af69ba0ea4.webp', 'facades/ffed325df65ae7.webp', 'food.html', 'index.html', 'leisure.js', 'map-points.json', 'map-sources.json', 'map.html', 'places.html', 'routes.html', 'venue-media.json']
+          class Direct(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args):
+                  return None
+          def write(name):
+              for attempt in range(3):
+                  try:
+                      client=urllib.request.build_opener(Direct())
+                      with client.open(origin+name,timeout=20) as res:
+                          data=res.read(1000001)
+                      if not data or len(data)>1000000:
+                          raise ValueError(name)
+                      if name.endswith('.html') and root.name=='docs':
+                          data=data.replace(origin.encode(),b'https://leonidagron.github.io/from/')
+                      path=root/name
+                      if not path.resolve().is_relative_to(root.resolve()) or path.is_symlink():
+                          raise ValueError(name)
+                      path.write_bytes(data)
+                      return
+                  except Exception:
+                      if attempt==2:
+                          raise
+                      time.sleep(2**attempt)
+          with ThreadPoolExecutor(5) as pool:
+              list(pool.map(write,paths))
+          h=hashlib.sha256()
+          names=sorted(p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file() and p.name!='.nojekyll')
+          for k in names:
+              h.update(k.encode()+b'\0'+hashlib.sha256((root/k).read_bytes()).digest())
+          if h.hexdigest()!='5f34c219e2aee4fda1d79170a1dc8586e499cb0a06a40370261655faff711a7b':
+              raise ValueError('Public file verification failed')
+          print('Verified',len(names),'files',h.hexdigest())
+          PYTHON
+          git add -- docs/
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update From Leonid venues, locations and verified photos'
+          git push origin HEAD:main
