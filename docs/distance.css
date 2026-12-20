@@ -1,0 +1,33 @@
+.sd-compare {
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid var(--hair);
+  color: var(--ink);
+  font: 400 .9rem/1.35 var(--font);
+  font-variant-numeric: tabular-nums;
+}
+.sd-heading {display:flex; align-items:center; justify-content:space-between; gap:0 12px; flex-wrap:wrap; margin-bottom:8px}
+.sd-heading h3 {margin:0; font:700 1rem/1.3 var(--font); padding-block:4px}
+.sd-heading a {display:inline-flex; align-items:center; gap:5px; min-height:36px; font-weight:700; color:var(--pink)}
+.sd-heading a:hover {color:var(--ink); text-decoration:underline; text-underline-offset:4px}
+.sd-fields {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+.sd-fields label {display:grid; grid-template-rows:1fr auto; gap:5px; min-width:0; color:var(--mute)}
+.sd-fields input {width:100%; min-height:44px; padding:7px 10px; font:700 1.125rem/1.25 var(--font); color:var(--ink); background:var(--surface); border:1px solid var(--mute); border-radius:8px}
+.sd-fields input::placeholder {color:var(--mute); font-weight:400}
+[data-style=marker] .sd-fields input {border-radius:1.6% 2.4% 2.4% 1.6% / 7% 9% 6% 10%}
+.sd-compare :is(input,a):focus-visible {outline:2px solid var(--pink); outline-offset:3px}
+.sd-compare output {display:block; color:var(--mute); margin-top:12px}
+.sd-compare .sd-ready {display:flex; align-items:center; flex-wrap:wrap; gap:9px 12px; color:var(--ink)}
+.sd-ready strong {position:relative; isolation:isolate; display:inline-block; padding:6px 10px; color:#191c22; white-space:nowrap; font-size:1rem}
+.sd-ready strong::before {content:''; position:absolute; inset:0; z-index:-1; background:var(--y); border-radius:6px}
+[data-style=marker] .sd-ready strong::before {clip-path:var(--tape); transform:rotate(-1.5deg)}
+.sd-ready span {flex:1 1 11rem}
+.sd-save {display:inline-flex; align-items:center; gap:10px; min-height:44px; cursor:pointer; margin:4px 0 -7px}
+.sd-save input[type=checkbox] {width:18px; height:18px}
+.sd-warning {margin-top:5px; color:var(--mute)}
+@media(max-width:440px){
+  .sd-compare {margin-top:16px; padding-top:10px}
+  .sd-heading {margin-bottom:5px}
+  .sd-fields {gap:8px}
+  .sd-fields label {font-size:.875rem}
+}

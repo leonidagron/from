@@ -1,0 +1,16 @@
+/* Native controls handle focus and the mobile picker. Keep long labels from hiding counts. */
+.field.select.counted{display:grid;grid-template-columns:minmax(0,1fr)}
+.field.select.counted select,.field.select.counted .counted-value{grid-area:2/1}
+.field.select.counted select{opacity:0;position:relative;z-index:1}
+.field.select.counted .counted-value{align-self:end;min-width:0;display:flex;align-items:baseline;gap:.45em;padding:2px 21px 0 0;font:700 clamp(.89rem,1.04vw,1.04rem)/1.35 var(--font);letter-spacing:normal;color:var(--ink);pointer-events:none}
+.counted-value b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.counted-value small{flex:none;color:var(--mute);font:400 .86em/1.1 var(--font);font-variant-numeric:tabular-nums}
+.select.counted .counted-value small{color:var(--pink)}
+[data-theme=dark] .select.counted .counted-value small{color:var(--y)}
+@media(max-width:365px){
+ .field.select.counted .counted-value{font-size:.86rem;gap:.32em;padding-right:16px}
+}
+@media(forced-colors:active){
+ .field.select.counted select{opacity:1}
+ .field.select.counted .counted-value{display:none}
+}

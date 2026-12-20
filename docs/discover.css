@@ -1,0 +1,15 @@
+.discover{display:flex;align-items:center;justify-content:center;gap:clamp(20px,5vw,84px);height:60px;background:#191c22;color:#faf6ec}
+body>.discover{box-sizing:content-box;padding-bottom:env(safe-area-inset-bottom)}
+.discover a{display:flex;align-items:center;justify-content:center;gap:9px;color:inherit;font-weight:700;font-size:1rem;text-decoration:none;min-height:44px;position:relative;white-space:nowrap}
+.discover svg{width:22px;height:22px;color:#f6d22c}
+.discover a:hover,.discover a[aria-current]{color:#ffdc35}
+.discover a[aria-current]::after{content:'';position:absolute;bottom:0;left:-3px;right:-3px;height:4px;background:#ffdc35;clip-path:polygon(0 25%,100% 0,98% 75%,2% 100%)}
+@media(max-width:780px){
+ .discover{justify-content:space-evenly;gap:0;flex:1}
+ .discover a{flex-direction:column;gap:3px;font-size:clamp(.75rem,3.35vw,.92rem);line-height:1.15;padding:6px 3px}
+ .discover svg{height:21px;width:21px}
+}
+.discover a[aria-current]::after,.discover a:hover::after{content:'';position:absolute;inset:auto -4px 0;height:6px;clip-path:none;background:url(art/ink-yellow.svg) center/100% 100% no-repeat;transform:rotate(-1.3deg)}
+.discover a[data-view=distance] svg{transform:rotate(-6deg)}
+.discover a:hover{transform:rotate(-1deg)}
+@media(max-width:780px){.discover a{min-width:24%;font-size:.875rem}}
