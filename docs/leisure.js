@@ -113,7 +113,14 @@
   pic.alt=m.name+' · '+m.city;
   pic.decoding='async';pic.onerror=()=>frame.remove();
   pic.src=m.image;
-  credit.append(pic);frame.append(credit);info.prepend(frame);
+  credit.append(pic);frame.append(credit);
+  if(m.caption){
+   const note=document.createElement('figcaption');
+   note.textContent=m.caption;
+   note.style.cssText='margin-top:.55rem;font-size:.875rem;line-height:1.35;opacity:.82';
+   frame.append(note);
+  }
+  info.prepend(frame);
  }
  details.addEventListener('close',()=>{if(!details.open)$('#info .venue-photo')?.remove()});
  function show(m){
@@ -353,8 +360,8 @@
   }
  }
  const read=path=>fetch(path).then(r=>{if(!r.ok)throw Error();return r.json()});
- const collection=art?read('museums.json?v=11'):routes?read('trails.json?v=16'):isPlaces?read('landmarks.json?v=11'):read('cafes.json?v=11');
- Promise.all([collection,routes?{}:read('venue-media.json?v=13').catch(()=>({}))]).then(ready).catch(()=>{
+ const collection=art?read('museums.json?v=11'):routes?read('trails.json?v=16'):isPlaces?read('landmarks.json?v=11'):read('cafes.json?v=18');
+ Promise.all([collection,routes?{}:read('venue-media.json?v=18').catch(()=>({}))]).then(ready).catch(()=>{
   $('#total').textContent='Нет связи';
   $('.empty').hidden=false;$('.empty p').textContent='Не удалось загрузить список.';
   $('.empty button').textContent='Повторить';$('.empty button').onclick=()=>location.reload();

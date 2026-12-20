@@ -311,7 +311,7 @@
  $('#credit').onclick=()=>$('#credits').showModal();
  $('#heading').textContent=views[view];
  document.title=views[view]+' — From Leonid';
- const read=async name=>{const r=await fetch(name+'.json?v='+(name==='trails'?16:13));if(!r.ok)throw Error(name);return r.json()};
+ const read=async name=>{const r=await fetch(name+'.json?v='+(name==='trails'?16:18));if(!r.ok)throw Error(name);return r.json()};
  Promise.all(['cafes','landmarks','museums','trails','map-points','map-sources','venue-media','world'].map(k=>
   ['world','venue-media','map-sources'].includes(k)?read(k).catch(()=>null).then(v=>v||(k==='world'?null:{})):read(k)
  )).then(init).catch(e=>{
