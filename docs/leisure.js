@@ -360,7 +360,7 @@
   }
  }
  const read=path=>fetch(path).then(r=>{if(!r.ok)throw Error();return r.json()});
- const collection=art?read('museums.json?v=11'):routes?read('trails.json?v=16'):isPlaces?read('landmarks.json?v=11'):read('cafes.json?v=18');
+ const collection=art?read('museums.json?v=11'):routes?read('trails.json?v=16'):isPlaces?read('landmarks.json?v=11'):read('cafes.json?v=20');
  Promise.all([collection,routes?{}:read('venue-media.json?v=18').catch(()=>({}))]).then(ready).catch(()=>{
   $('#total').textContent='Нет связи';
   $('.empty').hidden=false;$('.empty p').textContent='Не удалось загрузить список.';
